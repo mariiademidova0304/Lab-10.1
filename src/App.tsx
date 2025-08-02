@@ -6,28 +6,38 @@ import { Button, Col, Container, Row } from 'react-bootstrap'
 
 function App() {
 
-  const Counter: React.FC = () => {
   const [count, setCount] = useState(0);
+  const [step, setStep] = useState(1);
 
+  const handleIncrement = () => {
+    setCount(prevCount => prevCount + 1);
   }
 
-  return (
+  const handleDecrement = () => {
+    setCount(prevCount => prevCount - 1);
+  }
+
+  const handleStepChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setStep(Number(event.target.value))
+  }
+
+    return (
     <Container>
       <span>Counter</span>
-      <h1>Current Count: <span>0</span></h1>
+      <h1>Current Count: <span>{count}</span></h1>
       <Row>
         <Col>
-        <Button>Decrement</Button>
+        <Button onClick={handleIncrement}>Decrement</Button>
         </Col>
         <Col>
-        <Button>Increment</Button>
+        <Button onClick={handleDecrement}>Increment</Button>
         </Col>
         <Col>
         <Button>Reset</Button>
         </Col>
       </Row>
         <label htmlFor='step-input'>Step Value:</label>
-        <input id='step-input' type='number' value='1'/>
+        <input id='step-input' type='number' min={1} step={1} value={step} onChange={handleStepChange}/>
       <p>Changes Saved</p>
       <h2>Count History:</h2>
       <ul>
