@@ -15,7 +15,6 @@ function App() {
     setCounts((prevCounts) => {
       return [...prevCounts, count + step]
     } )
-    console.log(count, counts)
   }
 
   const handleDecrement = () => {
@@ -32,6 +31,25 @@ function App() {
     setStep(Number(event.target.value))
     }
   }
+
+  useEffect(() => {
+    const handleCalcByKeyDown = (event : KeyboardEvent) => {
+      console.log(event.key)
+      if(event.key === 'ArrowUp') {
+        handleIncrement();
+      } if(event.key === 'ArrowDown'){
+        handleDecrement();
+      } else {
+        return;
+      }
+    }
+
+    document.addEventListener('keydown', handleCalcByKeyDown);
+  
+    return () => {
+      document.removeEventListener('keydown', handleCalcByKeyDown);
+    }
+  }, [])
 
 
     return (
