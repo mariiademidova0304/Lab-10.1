@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
@@ -12,16 +12,17 @@ function App() {
 
   const handleIncrement = () => {
     setCount(prevCount => prevCount + step);
-    setCounts((prevCounts) => {
-      return [...prevCounts, count]
-    } )
+    // setCounts((prevCounts) => {
+    //   return [...prevCounts, count]
+    // } )
+    // console.log(count, counts)
   }
 
   const handleDecrement = () => {
     setCount(prevCount => prevCount - step);
-    setCounts((prevCounts) => {
-      return [...prevCounts, count]
-    })
+    // setCounts((prevCounts) => {
+    //   return [...prevCounts, count]
+    // })
   }
 
   const handleStepChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -31,6 +32,10 @@ function App() {
     setStep(Number(event.target.value))
     }
   }
+
+  useEffect(() => {
+    setCounts((prevCounts => [...prevCounts, count]))
+  }, [count])
 
     return (
     <Container>
