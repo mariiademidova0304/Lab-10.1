@@ -12,17 +12,17 @@ function App() {
 
   const handleIncrement = () => {
     setCount(prevCount => prevCount + step);
-    // setCounts((prevCounts) => {
-    //   return [...prevCounts, count]
-    // } )
-    // console.log(count, counts)
+    setCounts((prevCounts) => {
+      return [...prevCounts, count + step]
+    } )
+    console.log(count, counts)
   }
 
   const handleDecrement = () => {
     setCount(prevCount => prevCount - step);
-    // setCounts((prevCounts) => {
-    //   return [...prevCounts, count]
-    // })
+    setCounts((prevCounts) => {
+      return [...prevCounts, count - step]
+    })
   }
 
   const handleStepChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -33,9 +33,6 @@ function App() {
     }
   }
 
-  useEffect(() => {
-    setCounts((prevCounts => [...prevCounts, count]))
-  }, [count])
 
     return (
     <Container>
