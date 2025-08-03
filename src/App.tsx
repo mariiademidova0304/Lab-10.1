@@ -12,10 +12,16 @@ function App() {
 
   const handleIncrement = () => {
     setCount(prevCount => prevCount + step);
+    setCounts((prevCounts) => {
+      return [...prevCounts, count]
+    } )
   }
 
   const handleDecrement = () => {
     setCount(prevCount => prevCount - step);
+    setCounts((prevCounts) => {
+      return [...prevCounts, count]
+    })
   }
 
   const handleStepChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -46,7 +52,7 @@ function App() {
       <p>Changes Saved</p>
       <h2>Count History:</h2>
       <ul>
-
+        {counts.map((count) => <li>{count}</li>)}
       </ul>
     </Container>
   )
