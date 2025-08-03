@@ -8,17 +8,22 @@ function App() {
 
   const [count, setCount] = useState(0);
   const [step, setStep] = useState(1);
+  const [counts, setCounts] = useState([0]);
 
   const handleIncrement = () => {
-    setCount(prevCount => prevCount + 1);
+    setCount(prevCount => prevCount + step);
   }
 
   const handleDecrement = () => {
-    setCount(prevCount => prevCount - 1);
+    setCount(prevCount => prevCount - step);
   }
 
   const handleStepChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if(event.target.value === ''){
+      setStep(1);
+    } else {
     setStep(Number(event.target.value))
+    }
   }
 
     return (
@@ -27,10 +32,10 @@ function App() {
       <h1>Current Count: <span>{count}</span></h1>
       <Row>
         <Col>
-        <Button onClick={handleIncrement}>Decrement</Button>
+        <Button onClick={handleIncrement}>Increment</Button>
         </Col>
         <Col>
-        <Button onClick={handleDecrement}>Increment</Button>
+        <Button onClick={handleDecrement}>Decrement</Button>
         </Col>
         <Col>
         <Button>Reset</Button>
